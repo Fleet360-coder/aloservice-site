@@ -6,6 +6,34 @@
 <title>Alo Services — Gestion de parc, conciergerie et convoyage</title>
 <meta name="description" content="Gestion de parc externalisée, conciergerie automobile et convoyage pour les entreprises en Île-de-France. Joignables 24 h/24, 7 j/7.">
 <link rel="icon" type="image/png" href="logo.png">
+<link rel="canonical" href="https://aloservice.net/">
+<meta name="theme-color" content="#2E2A24">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Alo Services">
+<meta property="og:url" content="https://aloservice.net/">
+<meta property="og:title" content="Alo Services — Gestion de parc, conciergerie et convoyage">
+<meta property="og:description" content="Gestion de parc externalisée, conciergerie automobile et convoyage pour les entreprises en Île-de-France. Joignables 24 h/24, 7 j/7.">
+<meta property="og:image" content="https://aloservice.net/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Alo Services",
+  "description": "Gestion de parc externalisée, conciergerie automobile et convoyage pour les entreprises en Île-de-France.",
+  "url": "https://aloservice.net/",
+  "logo": "https://aloservice.net/logo.png",
+  "image": "https://aloservice.net/og-image.png",
+  "email": "contact@aloservice.net",
+  "address": {"@type": "PostalAddress", "streetAddress": "60 rue François 1er", "postalCode": "75008", "addressLocality": "Paris", "addressCountry": "FR"},
+  "areaServed": {"@type": "AdministrativeArea", "name": "Île-de-France"},
+  "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "00:00", "closes": "23:59"},
+  "priceRange": "€€"
+}
+</script>
 <style>
 body{margin:0;background:#F8F4EC}
 a{color:#2E2A24}a:hover{color:#000}
@@ -373,12 +401,18 @@ html{scroll-behavior:smooth}
       <p style="margin: 0; font-size: 17px"><a href="mailto:contact@aloservice.net" style="font-weight: 600">contact@aloservice.net</a></p>
       <p style="margin: 6px 0 0; color: #5B5348">60 rue François 1er, 75008 Paris</p>
     </div>
-    <form class="contact-form" action="mailto:contact@aloservice.net" method="post" enctype="text/plain" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
-      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Entreprise<input name="entreprise" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
-      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">SIRET<input name="siret" inputmode="numeric" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
-      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">E-mail<input type="email" name="email" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
+    <form class="contact-form" action="contact.php" method="post" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+      <p id="form-erreur" role="alert" hidden style="grid-column: 1 / -1; margin: 0; padding: 12px 14px; border-radius: 12px; background: #FBE4E1; color: #9E2A20; font-size: 15px"></p>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nom et prénom<input name="nom" required autocomplete="name" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Téléphone<input type="tel" name="telephone" required autocomplete="tel" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Entreprise<input name="entreprise" id="f-entreprise" autocomplete="organization" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">SIRET<input name="siret" id="f-siret" inputmode="numeric" maxlength="17" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"><span id="f-siret-info" aria-live="polite" style="font-weight: 400; font-size: 13px; color: #6F675B"></span></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">E-mail<input type="email" name="email" required autocomplete="email" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nombre de véhicules<input type="number" min="1" name="vehicules" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
       <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Votre besoin<select name="besoin" style="min-height: 48px; padding: 0 12px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Gestion de parc complète</option><option>Conciergerie à la demande</option><option>Convoyage</option><option>Audit et conseil</option><option>Assistant dédié à distance</option><option>Stockage (ALO Hub)</option></select></label>
+      <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span>Votre message <span style="font-weight: 400; color: #6F675B">(facultatif)</span></span><textarea name="message" rows="4" maxlength="3000" style="padding: 12px 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400; resize: vertical"></textarea></label>
+      <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+      <label style="grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #5B5348"><input type="checkbox" name="consentement" value="oui" required style="width: 20px; height: 20px; margin: 1px 0 0; flex: none"><span>J'accepte qu'Alo Services utilise ces informations pour me recontacter, selon la <a href="confidentialite.html">politique de confidentialité</a>.</span></label>
       <button type="submit" style="grid-column: 1 / -1; min-height: 52px; border: 0; border-radius: 14px; background: #2E2A24; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer">Être rappelé</button>
     </form>
   </div>
@@ -398,5 +432,42 @@ html{scroll-behavior:smooth}
 </footer>
 
 </div>
+<script>
+(function () {
+  // Message d'erreur après un envoi refusé par contact.php
+  var p = new URLSearchParams(location.search).get('erreur');
+  var box = document.getElementById('form-erreur');
+  if (p && box) {
+    box.textContent = p === '2'
+      ? "L'envoi n'a pas abouti. Réessayez ou écrivez-nous à contact@aloservice.net."
+      : 'Merci de renseigner votre nom, votre téléphone, un e-mail valide et d’accepter la politique de confidentialité.';
+    box.hidden = false;
+  }
+
+  // Vérification du SIRET dans l'annuaire officiel des entreprises (API Recherche d'entreprises)
+  var siret = document.getElementById('f-siret');
+  var info = document.getElementById('f-siret-info');
+  var ent = document.getElementById('f-entreprise');
+  if (!siret || !info || !window.fetch) return;
+  var dernier = '';
+  siret.addEventListener('input', function () {
+    var v = siret.value.replace(/\D/g, '');
+    if (v.length !== 14 && v.length !== 9) { info.textContent = ''; return; }
+    if (v === dernier) return;
+    dernier = v;
+    info.textContent = 'Vérification…';
+    fetch('https://recherche-entreprises.api.gouv.fr/search?q=' + v + '&per_page=1')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) {
+        if (v !== dernier) return;
+        var e = d && d.results && d.results[0];
+        if (!e || e.siren !== v.slice(0, 9)) { info.textContent = 'Numéro introuvable, vérifiez-le.'; return; }
+        info.textContent = '✓ ' + e.nom_complet;
+        if (ent && !ent.value) ent.value = e.nom_complet;
+      })
+      .catch(function () { if (v === dernier) info.textContent = ''; });
+  });
+})();
+</script>
 </body>
 </html>
