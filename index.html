@@ -244,6 +244,7 @@ html{scroll-behavior:smooth}
     </div>
     <form action="https://app.aloservice.net/commander" method="get" style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #E8DDCB; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 16px 40px rgba(46,42,36,0.08)">
       <h3 style="margin: 0; font-size: 22px">Estimer mon convoyage</h3>
+      <input type="hidden" name="dep_lat"><input type="hidden" name="dep_lng"><input type="hidden" name="arr_lat"><input type="hidden" name="arr_lng">
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Adresse de départ<input name="depart" class="addr" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Commencez à taper une adresse" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Adresse d'arrivée<input name="arrivee" class="addr" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Ex. 1 rue de Rivoli, Paris" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
@@ -443,8 +444,10 @@ html{scroll-behavior:smooth}
     input.setAttribute('aria-controls', list.id);
     var timer, items = [], active = -1, seq = 0;
 
+    var pre = input.name === 'depart' ? 'dep' : 'arr';
+    function setCoord(lat, lng) { var f = input.form; if (!f) return; f.elements[pre + '_lat'].value = lat; f.elements[pre + '_lng'].value = lng; }
     function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; }
-    function pick(i) { if (!items[i]) return; input.value = items[i].properties.label; close(); }
+    function pick(i) { var it = items[i]; if (!it) return; input.value = it.properties.label; var c = it.geometry && it.geometry.coordinates; if (c) setCoord(c[1], c[0]); close(); }
     function mark() {
       [].forEach.call(list.querySelectorAll('li'), function (li, i) { li.setAttribute('aria-selected', i === active ? 'true' : 'false'); });
     }
@@ -466,6 +469,7 @@ html{scroll-behavior:smooth}
       input.setAttribute('aria-expanded', items.length ? 'true' : 'false');
     }
     input.addEventListener('input', function () {
+      setCoord('', '');
       clearTimeout(timer);
       var q = input.value.trim();
       if (q.length < 3) { items = []; close(); return; }
