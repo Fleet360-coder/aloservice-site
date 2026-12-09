@@ -23,7 +23,9 @@ html{scroll-behavior:smooth}
 .mnav .mnav-panel a.mnav-cta{background:#D8C3A0;color:#2E2A24;font-weight:700;justify-content:center;margin-top:6px}
 .mnav .mnav-panel a.mnav-client{border:1px solid #6B6254;color:#fff;font-weight:600;justify-content:center;margin-top:6px}
 .brand-card:hover{border-color:#2E2A24!important}
-@media (max-width:900px){
+.brand-sub{white-space:nowrap}
+@media (max-width:1360px){.brand-sub{display:none!important}}
+@media (max-width:1100px){
  .hdr-nav,.hdr-cta{display:none!important}
  .mnav{display:block}
  .hdr-row{flex-wrap:nowrap!important}
@@ -46,18 +48,25 @@ html{scroll-behavior:smooth}
 .chat-launch:hover{background:#000}
 .chat-launch:focus-visible{outline:3px solid #D8C3A0;outline-offset:2px}
 @media (max-width:700px){.chat-launch{right:14px;bottom:14px;min-height:48px;padding:0 16px;font-size:15px}}
+.addr-wrap{position:relative}
+.addr-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #D9CCB6;border-radius:12px;box-shadow:0 16px 36px rgba(46,42,36,.16);font-weight:400}
+.addr-list[hidden]{display:none}
+.addr-list li{display:flex;flex-direction:column;padding:10px 12px;border-radius:8px;cursor:pointer;line-height:1.3}
+.addr-list li small{color:#6F675B;font-size:13px}
+.addr-list li[aria-selected="true"],.addr-list li:hover{background:#F4EDE2}
+.addr-credit{margin:4px 12px 4px;font-size:11px;color:#8A8274}
 </style>
 </head>
 <body>
 <div style="font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; color: #2E2A24; background: #F8F4EC; font-size: 16px; line-height: 1.55">
 
 <header style="background: #2E2A24; color: #FFFFFF">
-  <div class="wrap hdr-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px">
+  <div class="wrap hdr-row" style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 14px; padding-bottom: 14px">
     <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF">
       <img src="logo.png" alt="Alo Services" style="width: 44px; height: 44px; border-radius: 10px">
       <span style="display: flex; flex-direction: column; line-height: 1.1"><b style="font-family: inherit; font-size: 20px">Alo Services</b><span class="brand-sub" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #D8C3A0">Gestion de parc · Conciergerie · Convoyage</span></span>
     </a>
-    <nav class="hdr-nav" aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+    <nav class="hdr-nav" aria-label="Navigation principale" style="display: flex; flex-wrap: nowrap; gap: 20px; font-size: 14.5px; white-space: nowrap">
       <a href="#services" style="color: #EFE5D6; text-decoration: none">Services</a>
       <a href="#convoyage" style="color: #EFE5D6; text-decoration: none">Convoyage</a>
       <a href="#assistant" style="color: #EFE5D6; text-decoration: none">Assistant dédié</a>
@@ -65,9 +74,9 @@ html{scroll-behavior:smooth}
       <a href="#tarifs" style="color: #EFE5D6; text-decoration: none">Tarifs</a>
       <a href="#faq" style="color: #EFE5D6; text-decoration: none">FAQ</a>
     </nav>
-    <div class="hdr-cta" style="display: flex; flex-wrap: wrap; gap: 10px">
-      <a href="https://app.aloservice.net" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid #6B6254; border-radius: 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Espace client</a>
-      <a href="https://app.aloservice.net/commander" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: #D8C3A0; color: #2E2A24; text-decoration: none; font-weight: 700; font-size: 15px">Commander un convoyage</a>
+    <div class="hdr-cta" style="display: flex; flex-wrap: nowrap; gap: 8px">
+      <a href="https://app.aloservice.net" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid #6B6254; border-radius: 10px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Espace client</a>
+      <a href="https://app.aloservice.net/commander" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 10px; background: #D8C3A0; color: #2E2A24; text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap">Commander</a>
     </div>
 
     <details class="mnav">
@@ -235,8 +244,8 @@ html{scroll-behavior:smooth}
     </div>
     <form action="https://app.aloservice.net/commander" method="get" style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #E8DDCB; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 16px 40px rgba(46,42,36,0.08)">
       <h3 style="margin: 0; font-size: 22px">Estimer mon convoyage</h3>
-      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Adresse de départ<input name="depart" placeholder="Ex. 12 rue de Rivoli, Paris" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
-      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Adresse d'arrivée<input name="arrivee" placeholder="Ex. Aéroport d'Orly" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Adresse de départ<input name="depart" class="addr" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Commencez à taper une adresse" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Adresse d'arrivée<input name="arrivee" class="addr" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Ex. 1 rue de Rivoli, Paris" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Date<input type="date" name="date" style="min-height: 48px; padding: 0 12px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Véhicule<select name="categorie" style="min-height: 48px; padding: 0 12px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Voiture</option><option>Utilitaire</option></select></label>
@@ -280,7 +289,17 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <p style="margin: 0; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #D8C3A0">Votre espace Alo Fleet</p>
     <h2 style="margin: 8px 0 12px; font-size: 40px; line-height: 1.15; max-width: 760px">Votre parc en ligne, à jour après chaque passage.</h2>
-    <p style="margin: 0 0 32px; color: #E4DACB; font-size: 18px; max-width: 680px">Chaque client a son accès. Vous voyez ce que nos équipes ont fait, quand, et dans quel état sont vos véhicules.</p>
+    <p style="margin: 0 0 28px; color: #E4DACB; font-size: 18px; max-width: 680px">Chaque client a son accès. Vous voyez ce que nos équipes ont fait, quand, et dans quel état sont vos véhicules.</p>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 0 0 36px">
+      <figure style="margin: 0">
+        <img src="img/alofleet-tableau-de-bord.jpg" alt="Alo Fleet : tableau de bord avec les missions enregistrées, en cours et terminées" loading="lazy" width="1512" height="675" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #4A4339; box-shadow: 0 24px 48px rgba(0,0,0,0.35)">
+        <figcaption style="margin-top: 10px; font-size: 14px; color: #CFC4B3">Le tableau de bord : missions, véhicules pris en charge, contrôles terminés.</figcaption>
+      </figure>
+      <figure style="margin: 0">
+        <img src="img/alofleet-missions.jpg" alt="Alo Fleet : historique des missions par véhicule, client, prestation et statut, avec statistiques" loading="lazy" width="1512" height="675" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #4A4339; box-shadow: 0 24px 48px rgba(0,0,0,0.35)">
+        <figcaption style="margin-top: 10px; font-size: 14px; color: #CFC4B3">L'historique de chaque mission, filtrable, avec export CSV.</figcaption>
+      </figure>
+    </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
       <div style="background: #3D372F; border-radius: 16px; padding: 22px"><h3 style="margin: 0 0 8px; font-size: 18px; color: #D8C3A0">Carnet de parc</h3><p style="margin: 0; color: #E4DACB">Chaque véhicule, son kilométrage, son historique et ses photos.</p></div>
       <div style="background: #3D372F; border-radius: 16px; padding: 22px"><h3 style="margin: 0 0 8px; font-size: 18px; color: #D8C3A0">Rapport chaque soir</h3><p style="margin: 0; color: #E4DACB">Un e-mail par jour avec tous les véhicules contrôlés et un lien vers les photos.</p></div>
@@ -405,6 +424,71 @@ html{scroll-behavior:smooth}
 
 </div>
 
+<script>
+(function () {
+  // Suggestions d'adresses : API Adresse (Base Adresse Nationale, service de l'État)
+  var API = 'https://api-adresse.data.gouv.fr/search/';
+  document.querySelectorAll('input.addr').forEach(function (input, idx) {
+    var label = input.parentNode;
+    var wrap = document.createElement('div');
+    wrap.className = 'addr-wrap';
+    label.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    var list = document.createElement('ul');
+    list.className = 'addr-list';
+    list.id = 'addr-list-' + idx;
+    list.setAttribute('role', 'listbox');
+    list.hidden = true;
+    wrap.appendChild(list);
+    input.setAttribute('aria-controls', list.id);
+    var timer, items = [], active = -1, seq = 0;
+
+    function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; }
+    function pick(i) { if (!items[i]) return; input.value = items[i].properties.label; close(); }
+    function mark() {
+      [].forEach.call(list.querySelectorAll('li'), function (li, i) { li.setAttribute('aria-selected', i === active ? 'true' : 'false'); });
+    }
+    function render() {
+      list.textContent = '';
+      items.forEach(function (f, i) {
+        var li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.id = list.id + '-' + i;
+        var b = document.createElement('span'); b.textContent = f.properties.name;
+        var sm = document.createElement('small'); sm.textContent = [f.properties.postcode, f.properties.city].filter(Boolean).join(' ');
+        li.appendChild(b); li.appendChild(sm);
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); pick(i); });
+        list.appendChild(li);
+      });
+      var c = document.createElement('p'); c.className = 'addr-credit'; c.textContent = 'Suggestions : Base Adresse Nationale';
+      list.appendChild(c);
+      list.hidden = items.length === 0;
+      input.setAttribute('aria-expanded', items.length ? 'true' : 'false');
+    }
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      var q = input.value.trim();
+      if (q.length < 3) { items = []; close(); return; }
+      timer = setTimeout(function () {
+        var my = ++seq;
+        fetch(API + '?limit=5&autocomplete=1&lat=48.8566&lon=2.3522&q=' + encodeURIComponent(q))
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (my !== seq) return; items = (d && d.features) || []; active = -1; render(); })
+          .catch(function () { items = []; close(); });
+      }, 220);
+    });
+    input.addEventListener('keydown', function (e) {
+      if (list.hidden) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, items.length - 1); mark(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); mark(); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); pick(active); }
+      else if (e.key === 'Escape') { close(); }
+      if (active >= 0) input.setAttribute('aria-activedescendant', list.id + '-' + active);
+    });
+    input.addEventListener('blur', function () { setTimeout(close, 120); });
+  });
+})();
+</script>
 <button id="chat-launch" class="chat-launch" type="button" aria-label="Une question ? Ouvrir la discussion en ligne"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Une question ?</button>
 <script>
 (function () {
