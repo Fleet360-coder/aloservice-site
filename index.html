@@ -15,29 +15,70 @@ h1,h2,h3{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,s
 </style>
 <style>
 html{scroll-behavior:smooth}
-@media (max-width:700px){h1{font-size:38px!important}h2{font-size:30px!important}}
+.mnav{display:none;position:relative}
+.mnav summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #6B6254;border-radius:12px;cursor:pointer;color:#fff}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav .mnav-panel{position:absolute;right:0;top:58px;width:min(320px,calc(100vw - 40px));background:#2E2A24;border:1px solid #4A4339;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px;box-shadow:0 20px 40px rgba(0,0,0,.35);z-index:20}
+.mnav .mnav-panel a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;color:#EFE5D6;text-decoration:none;font-size:16px}
+.mnav .mnav-panel a.mnav-cta{background:#D8C3A0;color:#2E2A24;font-weight:700;justify-content:center;margin-top:6px}
+.mnav .mnav-panel a.mnav-client{border:1px solid #6B6254;color:#fff;font-weight:600;justify-content:center;margin-top:6px}
+.brand-card:hover{border-color:#2E2A24!important}
+@media (max-width:900px){
+ .hdr-nav,.hdr-cta{display:none!important}
+ .mnav{display:block}
+ .hdr-row{flex-wrap:nowrap!important}
+}
+@media (max-width:700px){
+ body > div > section{padding-top:56px!important;padding-bottom:56px!important}
+ #ecosysteme{padding-bottom:0!important}
+ #top{padding-top:28px!important}
+ h1{font-size:38px!important}
+ h2{font-size:30px!important}
+ .hero-lead{font-size:17px!important}
+ .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;margin-top:32px!important}
+ .plate-row{flex-wrap:wrap!important;row-gap:6px!important}
+ .contact-form{grid-template-columns:minmax(0,1fr)!important}
+ .brand-sub{display:none!important}
+ .hero-btns a{flex:1 1 100%;justify-content:center}
+}
 </style>
 </head>
 <body>
 <div style="font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; color: #2E2A24; background: #F8F4EC; font-size: 16px; line-height: 1.55">
 
 <header style="background: #2E2A24; color: #FFFFFF">
-  <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px">
+  <div class="wrap hdr-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px">
     <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF">
       <img src="logo.png" alt="Alo Services" style="width: 44px; height: 44px; border-radius: 10px">
-      <span style="display: flex; flex-direction: column; line-height: 1.1"><b style="font-family: inherit; font-size: 20px">Alo Services</b><span style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #D8C3A0">Gestion de parc · Conciergerie · Convoyage</span></span>
+      <span style="display: flex; flex-direction: column; line-height: 1.1"><b style="font-family: inherit; font-size: 20px">Alo Services</b><span class="brand-sub" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #D8C3A0">Gestion de parc · Conciergerie · Convoyage</span></span>
     </a>
-    <nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+    <nav class="hdr-nav" aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
       <a href="#services" style="color: #EFE5D6; text-decoration: none">Services</a>
       <a href="#convoyage" style="color: #EFE5D6; text-decoration: none">Convoyage</a>
+      <a href="#assistant" style="color: #EFE5D6; text-decoration: none">Assistant dédié</a>
       <a href="#alofleet" style="color: #EFE5D6; text-decoration: none">Alo Fleet</a>
       <a href="#tarifs" style="color: #EFE5D6; text-decoration: none">Tarifs</a>
       <a href="#faq" style="color: #EFE5D6; text-decoration: none">FAQ</a>
     </nav>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+    <div class="hdr-cta" style="display: flex; flex-wrap: wrap; gap: 10px">
       <a href="https://app.aloservice.net" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid #6B6254; border-radius: 12px; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Espace client</a>
       <a href="https://app.aloservice.net/commander" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: #D8C3A0; color: #2E2A24; text-decoration: none; font-weight: 700; font-size: 15px">Commander un convoyage</a>
     </div>
+
+    <details class="mnav">
+      <summary aria-label="Ouvrir le menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="mnav-panel" aria-label="Menu mobile">
+        <a href="#ecosysteme">Nos activités</a>
+        <a href="#services">Services</a>
+        <a href="#convoyage">Convoyage</a>
+        <a href="#assistant">Assistant dédié</a>
+        <a href="#alofleet">Alo Fleet</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#faq">FAQ</a>
+        <a class="mnav-client" href="https://app.aloservice.net">Espace client</a>
+        <a class="mnav-cta" href="https://app.aloservice.net/commander">Commander un convoyage</a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -46,12 +87,12 @@ html{scroll-behavior:smooth}
     <div style="flex: 1 1 480px; min-width: 0">
       <p style="margin: 0 0 16px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 20px; background: #3D372F; color: #D8C3A0; font-size: 14px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 50%; background: #7CC38D"></span>Joignables 24 h/24, 7 j/7 en Île-de-France</p>
       <h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 800">L'IA qui anticipe.<br>Notre équipe s'occupe de tout.<br><span style="color: #D8C3A0">Jour et nuit.</span></h1>
-      <p style="margin: 22px 0 0; font-size: 19px; color: #E4DACB; max-width: 560px">Gestion de parc externalisée, conciergerie automobile et convoyage pour les entreprises. Vous suivez tout en direct dans votre espace Alo Fleet.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px">
+      <p class="hero-lead" style="margin: 22px 0 0; font-size: 19px; color: #E4DACB; max-width: 560px">Gestion de parc externalisée, conciergerie automobile et convoyage pour les entreprises. Vous suivez tout en direct dans votre espace Alo Fleet.</p>
+      <div class="hero-btns" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px">
         <a href="#contact" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 14px; background: #D8C3A0; color: #2E2A24; text-decoration: none; font-weight: 700; font-size: 17px">Contactez-nous</a>
         <a href="#services" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 14px; border: 1px solid #6B6254; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px">Découvrir nos services</a>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 44px; max-width: 600px">
+      <div class="hero-stats" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 44px; max-width: 600px">
         <div><b style="display: block; font-family: inherit; font-size: 28px">24/7</b><span style="font-size: 13px; color: #CFC4B3">Hotline</span></div>
         <div><b style="display: block; font-family: inherit; font-size: 28px">1</b><span style="font-size: 13px; color: #CFC4B3">Interlocuteur pour tout le parc</span></div>
         <div><b style="display: block; font-family: inherit; font-size: 28px">100 %</b><span style="font-size: 13px; color: #CFC4B3">Indépendants des loueurs</span></div>
@@ -70,12 +111,37 @@ html{scroll-behavior:smooth}
           <div style="background: #FBE4E1; border-radius: 12px; padding: 12px"><div style="font-size: 12px; color: #9E2A20">Signalement</div><b style="font-size: 22px; color: #9E2A20">1</b></div>
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #E8DDCB; border-radius: 12px"><span style="display: flex; align-items: center; gap: 10px"><span style="border: 2px solid #2E2A24; border-left: 8px solid #1F4FA3; border-radius: 5px; padding: 1px 7px; font-family: Consolas, monospace; font-weight: 700; font-size: 13px">GT-861-ZX</span><span style="font-size: 14px">Renault Master</span></span><span style="font-size: 13px; color: #2F6B3E; font-weight: 600">✓ Contrôlé 08:42</span></div>
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #E8DDCB; border-radius: 12px"><span style="display: flex; align-items: center; gap: 10px"><span style="border: 2px solid #2E2A24; border-left: 8px solid #1F4FA3; border-radius: 5px; padding: 1px 7px; font-family: Consolas, monospace; font-weight: 700; font-size: 13px">FK-204-BL</span><span style="font-size: 14px">Peugeot 208</span></span><span style="font-size: 13px; color: #1F4FA3; font-weight: 600">Convoyage en route</span></div>
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #E8DDCB; border-radius: 12px"><span style="display: flex; align-items: center; gap: 10px"><span style="border: 2px solid #2E2A24; border-left: 8px solid #1F4FA3; border-radius: 5px; padding: 1px 7px; font-family: Consolas, monospace; font-weight: 700; font-size: 13px">EH-517-QA</span><span style="font-size: 14px">Citroën Jumpy</span></span><span style="font-size: 13px; color: #9A5514; font-weight: 600">CT dans 12 j</span></div>
+          <div class="plate-row" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #E8DDCB; border-radius: 12px"><span style="display: flex; align-items: center; gap: 10px"><span style="border: 2px solid #2E2A24; border-left: 8px solid #1F4FA3; border-radius: 5px; padding: 1px 7px; font-family: Consolas, monospace; font-weight: 700; font-size: 13px">GT-861-ZX</span><span style="font-size: 14px">Renault Master</span></span><span style="font-size: 13px; color: #2F6B3E; font-weight: 600">✓ Contrôlé 08:42</span></div>
+          <div class="plate-row" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #E8DDCB; border-radius: 12px"><span style="display: flex; align-items: center; gap: 10px"><span style="border: 2px solid #2E2A24; border-left: 8px solid #1F4FA3; border-radius: 5px; padding: 1px 7px; font-family: Consolas, monospace; font-weight: 700; font-size: 13px">FK-204-BL</span><span style="font-size: 14px">Peugeot 208</span></span><span style="font-size: 13px; color: #1F4FA3; font-weight: 600">Convoyage en route</span></div>
+          <div class="plate-row" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #E8DDCB; border-radius: 12px"><span style="display: flex; align-items: center; gap: 10px"><span style="border: 2px solid #2E2A24; border-left: 8px solid #1F4FA3; border-radius: 5px; padding: 1px 7px; font-family: Consolas, monospace; font-weight: 700; font-size: 13px">EH-517-QA</span><span style="font-size: 14px">Citroën Jumpy</span></span><span style="font-size: 13px; color: #9A5514; font-weight: 600">CT dans 12 j</span></div>
         </div>
         <p style="margin: 14px 0 0; font-size: 12px; color: #6F675B">Aperçu illustratif de l'espace client Alo Fleet.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="ecosysteme" style="padding: 80px 0 0">
+  <div class="wrap">
+    <p style="margin: 0; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #8B5A2B">Nos activités</p>
+    <h2 style="margin: 8px 0 12px; font-size: 40px; line-height: 1.15; max-width: 760px">Trois activités, un seul interlocuteur.</h2>
+    <p style="margin: 0 0 28px; color: #5B5348; font-size: 18px; max-width: 680px">Stockage, interventions sur le terrain et suivi en ligne : tout passe par Alo, sans multiplier les prestataires.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+      <a class="brand-card" href="#hub" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 20px; background: #FFFFFF; border: 1px solid #E8DDCB; border-radius: 18px; text-decoration: none; color: #2E2A24; text-align: center">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2E2A24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/></svg>
+        <b style="font-size: 19px">ALO Hub</b>
+        <span style="color: #5B5348; font-size: 15px">Stockage automobile</span>
+      </a>
+      <a class="brand-card" href="#services" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 20px; background: #FFFFFF; border: 1px solid #E8DDCB; border-radius: 18px; text-decoration: none; color: #2E2A24; text-align: center">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2E2A24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 12h18v4H3z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+        <b style="font-size: 19px">ALO Services</b>
+        <span style="color: #5B5348; font-size: 15px">Conciergerie et convoyage</span>
+      </a>
+      <a class="brand-card" href="#alofleet" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 20px; background: #FFFFFF; border: 1px solid #E8DDCB; border-radius: 18px; text-decoration: none; color: #2E2A24; text-align: center">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2E2A24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        <b style="font-size: 19px">ALO Fleet</b>
+        <span style="color: #5B5348; font-size: 15px">Portail de gestion client</span>
+      </a>
     </div>
   </div>
 </section>
@@ -107,7 +173,7 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <p style="margin: 0; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #8B5A2B">Nos services</p>
     <h2 style="margin: 8px 0 32px; font-size: 40px; line-height: 1.15">Tout ce qui roule, sans vous en occuper.</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
       <article style="border: 1px solid #E8DDCB; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
         <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6"/></svg>
         <h3 style="margin: 0; font-size: 20px">Gestion de parc externalisée</h3>
@@ -132,6 +198,18 @@ html{scroll-behavior:smooth}
         <h3 style="margin: 0; font-size: 20px">Assistance 24/7</h3>
         <p style="margin: 0; color: #5B5348">Panne, accident, clé perdue, véhicule immobilisé : dépannage, véhicule de remplacement et suivi jusqu'au bout.</p>
         <a href="#contact" style="margin-top: auto; font-weight: 600">Nous joindre →</a>
+      </article>
+      <article id="hub" style="border: 1px solid #E8DDCB; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/></svg>
+        <h3 style="margin: 0; font-size: 20px">ALO Hub, stockage automobile</h3>
+        <p style="margin: 0; color: #5B5348">Un lieu pour garer vos véhicules en attente : entre deux affectations, avant une restitution ou en attendant une réparation.</p>
+        <a href="#contact" style="margin-top: auto; font-weight: 600">Demander une place →</a>
+      </article>
+      <article id="assistant-card" style="border: 1px solid #E8DDCB; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/><path d="M18 4l2-2M20 7h2"/></svg>
+        <h3 style="margin: 0; font-size: 20px">Assistant dédié à distance</h3>
+        <p style="margin: 0; color: #5B5348">Une personne de notre équipe gère vos relances, appelle vos clients et audite les photos de vos véhicules pour refacturer les dégâts.</p>
+        <a href="#assistant" style="margin-top: auto; font-weight: 600">Découvrir →</a>
       </article>
     </div>
   </div>
@@ -161,6 +239,35 @@ html{scroll-behavior:smooth}
       <button type="submit" style="min-height: 52px; border: 0; border-radius: 14px; background: #2E2A24; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer">Voir le prix et commander</button>
       <p style="margin: 0; font-size: 13px; color: #6F675B">Sans compte. Le prix est confirmé avant toute intervention.</p>
     </form>
+  </div>
+</section>
+
+<section id="assistant" style="background: #EFE5D6; padding: 88px 0">
+  <div class="wrap">
+    <p style="margin: 0; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #8B5A2B">Nouveau · Assistant dédié à distance</p>
+    <h2 style="margin: 8px 0 12px; font-size: 40px; line-height: 1.15; max-width: 800px">Une personne dédiée à votre back-office, sans la recruter.</h2>
+    <p style="margin: 0 0 32px; color: #5B5348; font-size: 18px; max-width: 700px">Un membre de notre équipe travaille pour vous, à distance, sur vos outils. Il prend en charge les tâches qui s'accumulent et qui coûtent de l'argent quand elles ne sont pas faites.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+        <h3 style="margin: 0; font-size: 20px">Les relances</h3>
+        <p style="margin: 0; color: #5B5348">Paiements en attente, documents manquants, dossiers en cours : chaque relance est faite et suivie jusqu'à la réponse.</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        <h3 style="margin: 0; font-size: 20px">Le contact avec vos clients</h3>
+        <p style="margin: 0; color: #5B5348">Appels et e-mails à vos clients en votre nom : informations à obtenir, rendez-vous, suites à donner.</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>
+        <h3 style="margin: 0; font-size: 20px">L'audit des photos et la refacturation</h3>
+        <p style="margin: 0; color: #5B5348">Contrôle des photos d'état des lieux pour repérer les dégâts, constitution du dossier et refacturation au bon client.</p>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 28px">
+      <a href="#contact" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 14px; background: #2E2A24; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px">Parler de vos besoins</a>
+      <span style="color: #5B5348">Sur devis, selon le volume et le temps dédié.</span>
+    </div>
   </div>
 </section>
 
@@ -230,6 +337,10 @@ html{scroll-behavior:smooth}
         <p style="margin: 0; color: #5B5348">Diagnostic complet et plan d'économies chiffré. Offert dès 10 véhicules gérés.</p>
         <a href="#contact" style="margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; border: 1px solid #2E2A24; text-decoration: none; font-weight: 700">Demander un devis</a>
       </div>
+      <div style="grid-column: 1 / -1; border: 1px solid #E8DDCB; border-radius: 18px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; background: #F8F4EC">
+        <div style="flex: 1 1 320px; min-width: 0"><h3 style="margin: 0 0 4px; font-size: 20px">Assistant dédié à distance · <span style="font-weight: 800">Sur devis</span></h3><p style="margin: 0; color: #5B5348">Relances, contact clients, audit des photos et refacturation des dégâts. Selon le volume et le temps dédié.</p></div>
+        <a href="#assistant" style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 12px; border: 1px solid #2E2A24; text-decoration: none; font-weight: 700">Découvrir l'offre</a>
+      </div>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; color: #2E2A24">
       <p style="margin: 0; display: flex; gap: 10px"><span style="color: #2F6B3E; font-weight: 700">✓</span>Joignables 24 h/24, 7 j/7</p>
@@ -262,12 +373,12 @@ html{scroll-behavior:smooth}
       <p style="margin: 0; font-size: 17px"><a href="mailto:contact@aloservice.net" style="font-weight: 600">contact@aloservice.net</a></p>
       <p style="margin: 6px 0 0; color: #5B5348">60 rue François 1er, 75008 Paris</p>
     </div>
-    <form action="mailto:contact@aloservice.net" method="post" enctype="text/plain" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+    <form class="contact-form" action="mailto:contact@aloservice.net" method="post" enctype="text/plain" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Entreprise<input name="entreprise" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">SIRET<input name="siret" inputmode="numeric" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">E-mail<input type="email" name="email" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nombre de véhicules<input type="number" min="1" name="vehicules" style="min-height: 48px; padding: 0 14px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400"></label>
-      <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Votre besoin<select name="besoin" style="min-height: 48px; padding: 0 12px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Gestion de parc complète</option><option>Conciergerie à la demande</option><option>Convoyage</option><option>Audit et conseil</option></select></label>
+      <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Votre besoin<select name="besoin" style="min-height: 48px; padding: 0 12px; border: 1px solid #D9CCB6; border-radius: 12px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Gestion de parc complète</option><option>Conciergerie à la demande</option><option>Convoyage</option><option>Audit et conseil</option><option>Assistant dédié à distance</option><option>Stockage (ALO Hub)</option></select></label>
       <button type="submit" style="grid-column: 1 / -1; min-height: 52px; border: 0; border-radius: 14px; background: #2E2A24; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer">Être rappelé</button>
     </form>
   </div>
