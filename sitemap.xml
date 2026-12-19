@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aloservice.net/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://aloservice.net/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
+  <url><loc>https://aloservice.net/gestion-de-flotte/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://aloservice.net/conciergerie-automobile/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://aloservice.net/convoyage-vehicules/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://aloservice.net/stockage-vehicules/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://aloservice.net/cgv.html</loc><priority>0.3</priority></url>
   <url><loc>https://aloservice.net/mentions-legales.html</loc><priority>0.2</priority></url>
   <url><loc>https://aloservice.net/confidentialite.html</loc><priority>0.2</priority></url>
